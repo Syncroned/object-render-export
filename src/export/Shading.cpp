@@ -126,6 +126,7 @@ void applyShadersGPU(geode::Ref<CCImage>& img, ShaderLayer* shaderLayer, CCArray
     s.m_radialBlurCenter = centerFor(s.m_radialBlurTargetID, s.m_radialBlurTarget, "Radial Blur");
     s.m_lensCircleCenter = centerFor(s.m_lensCircleTargetID, s.m_lensCircleTargetID != 0, "Lens Circle");
 
+#ifndef GEODE_IS_IOS
     shaderLayer->preCommonShader();
     shaderLayer->preColorChangeShader();
     shaderLayer->preGrayscaleShader();
@@ -136,14 +137,19 @@ void applyShadersGPU(geode::Ref<CCImage>& img, ShaderLayer* shaderLayer, CCArray
     shaderLayer->preChromaticShader();
     shaderLayer->preChromaticGlitchShader();
     shaderLayer->preGlitchShader();
+#ifndef GEODE_IS_MACOS
     shaderLayer->preShockWaveShader();
     shaderLayer->preShockLineShader();
+#endif
     shaderLayer->preLensCircleShader();
     shaderLayer->preRadialBlurShader();
     shaderLayer->prePinchShader();
     shaderLayer->prePixelateShader();
     shaderLayer->preMotionBlurShader();
+#ifndef GEODE_IS_MACOS
     shaderLayer->preSplitScreenShader();
+#endif
+#endif
 
     float csf = CCDirector::get()->getContentScaleFactor();
     CCSize rtSize = {static_cast<float>(imgW) / csf, static_cast<float>(imgH) / csf};

@@ -144,7 +144,11 @@ std::pair<std::vector<ObjectData>, CCRect> collectObjectData(CCArray* selected, 
                     ? obj->m_detailColor->m_colorID : obj->m_detailColor->m_defaultColorID;
             }
             if (chan != 0) {
+#ifdef GEODE_IS_IOS
+                data.objectColor = effectManager->colorForIndex(chan);
+#else
                 data.objectColor = effectManager->activeColorForIndex(chan);
+#endif
             }
         }
 
