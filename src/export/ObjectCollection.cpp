@@ -155,10 +155,13 @@ std::pair<std::vector<ObjectData>, CCRect> collectObjectData(CCArray* selected, 
         if (!obj->m_particleString.empty()) {
             data.particleString = obj->m_particleString.c_str();
             data.particleOffset = obj->m_particleOffset;
-        } else if (obj->m_particle) {
+        }
+#ifndef GEODE_IS_IOS
+        else if (obj->m_particle) {
             data.particleString = GameToolbox::saveParticleToString(obj->m_particle).c_str();
             data.particleOffset = obj->m_particleOffset;
         }
+#endif
 
         data.isParticleObject = !data.isVisible && !data.particleString.empty();
 
